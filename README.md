@@ -15,7 +15,7 @@ when Sparkrun pulls the diagnostic image.
 
 ## Build locally
 
-Linux, Docker with Buildx, Python 3, and Git are required. No Python packages
+Linux, Docker with Buildx, Python 3.11 or newer, and Git are required. No Python packages
 or emulation layer are required for the build helpers.
 
 ```sh
@@ -34,8 +34,9 @@ failures to publish an image: update or snapshot the package inputs instead.
 
 `image.env` owns all inputs. Base images use immutable multi-architecture index
 digests. NCCL and nccl-tests tags are checked against full Git commits. The tag
-tracks the NCCL release with a packaging revision for standalone releases;
-`nccl-2.31.2-1-r1` is the first compliance-complete standalone build.
+tracks the NCCL release with a packaging revision, for example
+`nccl-2.31.2-1-r1`. Bump the revision for packaging or notice changes at the
+same NCCL release.
 
 ## Publish a release
 
@@ -46,12 +47,10 @@ runtime manifests are tagged only after both architecture audits succeed.
 SBOM and maximum-mode build-provenance attestations are enabled for published
 artifacts. Existing version tags are not silently overwritten by the workflow.
 
-Before the first release, allow this repository's Actions workflows to write
-the existing GHCR package (`spark-arena/sparkrun-rdma-test`, Package settings →
-Manage Actions access), and keep that package public for anonymous pulls.
-A new repository does not automatically inherit the old publisher's package
-access. `GITHUB_TOKEN` is sufficient after that grant; no separate token is
-stored in this repository.
+The GHCR package must be public for anonymous pulls and grant this repository's
+Actions workflows Write access (Package settings → Manage Actions access).
+The workflow uses `GITHUB_TOKEN`; no separate registry token is stored in this
+repository.
 
 Manual publishing is also supported. Commit the checkout first, authenticate
 Docker to GHCR, run the following once on each native architecture, then merge:

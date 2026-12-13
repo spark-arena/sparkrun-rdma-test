@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +81,25 @@ class ImageContractTests(unittest.TestCase):
         self.assertIn("'mode=max'", workflow)
         self.assertIn("audit-image.py", workflow)
         self.assertIn("SOURCE_IMAGE_REF=${{ env.SOURCE_REF }}", workflow)
+
+    def test_workflow_shell_blocks_parse(self):
+        lines = (ROOT / ".github/workflows/rdma-test-image.yml").read_text().splitlines()
+        checked = 0
+        for index, line in enumerate(lines):
+            if line.strip() != "run: |":
+                continue
+            indent = len(line) - len(line.lstrip())
+            body = []
+            for following in lines[index + 1 :]:
+                if following.strip() and len(following) - len(following.lstrip()) <= indent:
+                    break
+                body.append(following)
+            script = textwrap.dedent("\n".join(body)) + "\n"
+            with self.subTest(line=index + 1):
+                result = subprocess.run(["bash", "-n"], input=script, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            checked += 1
+        self.assertGreater(checked, 0)
 
     def test_build_help_works_from_another_directory(self):
         result = subprocess.run([str(ROOT / "build.sh"), "--help"], cwd="/tmp", capture_output=True, text=True)

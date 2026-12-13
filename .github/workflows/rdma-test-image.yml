@@ -205,3 +205,4 @@ jobs:
             if [ "$kind" = runtime ]; then
               docker buildx imagetools create --prefer-index=false -t "${IMAGE_REPO}:latest" "$tag"
             fi
+          done

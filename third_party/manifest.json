@@ -1,0 +1,37 @@
+{
+  "nccl": {
+    "repository": "https://github.com/NVIDIA/nccl",
+    "revision": "7b83616df3ae082a1f32bb74c27458bfe8153a13",
+    "files": {
+      "LICENSE.txt": "c1f53beabe4dbf05bd87c00f7ca6084c0cb541c3f7bf8edab7913f266018b7be",
+      "ThirdPartyNotices.txt": "afc433a3b9262c3266f5e683e017fb6a44687c5098967928e478be6614e77df6"
+    }
+  },
+  "nccl-tests": {
+    "repository": "https://github.com/NVIDIA/nccl-tests",
+    "revision": "1a65d7f0514b8da6a61ae235d1c5f38549478e29",
+    "files": {
+      "LICENSE.txt": "88e8c1b85269ae234e8c56e1688fd3a1a10ea1d508b9228c38467b6877e10409"
+    }
+  },
+  "cuda": {
+    "version": "13.3.1",
+    "cudart_version": "13.3.29",
+    "eula_url": "https://docs.nvidia.com/cuda/archive/13.3.1/eula/index.html",
+    "redistribution_manifest": "https://developer.download.nvidia.com/compute/cuda/redist/redistrib_13.3.1.json",
+    "archives": {
+      "linux-x86_64": {
+        "path": "cuda_cudart/linux-x86_64/cuda_cudart-linux-x86_64-13.3.29-archive.tar.xz",
+        "sha256": "1e59c4888267d27ba1a9bd0f3669a6439db1334a96e754cd9013c7c73e18dc9d"
+      },
+      "linux-sbsa": {
+        "path": "cuda_cudart/linux-sbsa/cuda_cudart-linux-sbsa-13.3.29-archive.tar.xz",
+        "sha256": "0cdd73d11885062daf3aa98ad4d7b8bd84f89b398be11f7054edea9ed31f597d"
+      }
+    },
+    "files": {
+      "LICENSE": "088381bc2d891e719a2a9398645b00bb45f3b24231473a8283ac7e3e66b8a028",
+      "EULA.html": "4ca6d63c2c37f7186426ff9d1e018a1ac8a756361be8b0c965eb8b4690abf646"
+    }
+  }
+}

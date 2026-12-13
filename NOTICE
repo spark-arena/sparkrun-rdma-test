@@ -1,0 +1,15 @@
+Sparkrun RDMA Test
+Copyright 2026 Spark Arena contributors
+
+The Dockerfile, build helper, image inputs, publishing workflow, and image
+contract checks originate in Sparkrun, Copyright 2026 Spark Arena, under the
+Apache License, Version 2.0.
+Source: https://github.com/spark-arena/sparkrun/tree/727daa0ec535417e9a9edb3ebdc5d0e61c8b426d/docker/rdma-test
+This standalone distribution changes build paths, release metadata, input pins,
+and license/notice and corresponding-source handling.
+
+This project's Apache-2.0 license applies to its own build and maintenance
+files. Bundled components retain their respective licenses. Consult
+THIRD-PARTY-NOTICES.md and the image's /usr/share/doc and /usr/share/licenses.
+NVIDIA and other component names identify upstream projects and do not imply
+endorsement of this project.

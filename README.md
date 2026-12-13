@@ -87,15 +87,4 @@ requirements are described in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 This repository's own files are Apache-2.0; the image is an aggregate, including
 proprietary CUDA runtime components, and is not uniformly Apache-2.0 licensed.
 
-## Cutover from the main Sparkrun repository
-
-The original image name remains the same; this repository takes over its build
-and publication. The new packaging revision will replace Sparkrun's current
-default after the native builds, source audits, and first GHCR release succeed.
-Then update `DEFAULT_RDMA_TEST_IMAGE` in Sparkrun to that published tag and remove
-its `docker/rdma-test/` directory and `.github/workflows/rdma-test-image.yml`.
-Move Dockerfile/build-only tests here; retain Sparkrun's consumer/runtime tests
-there. Keep the old published version available for existing installations.
-Do not run two publishing workflows for this image after the cutover.
-
 Original source and modification attribution are retained in [NOTICE](NOTICE).

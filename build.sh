@@ -32,7 +32,7 @@ if [ "$mode" = merge ]; then
         echo "Release tag exists; bump the packaging revision before publishing" >&2
         exit 1
     fi
-    for kind in runtime sources; do
+    for kind in sources runtime; do
         suffix=''
         if [ "$kind" = sources ]; then suffix=-sources; fi
         for other_arch in arm64 amd64; do
@@ -40,6 +40,9 @@ if [ "$mode" = merge ]; then
         done
         docker buildx imagetools create -t "${IMAGE_REPO}:${IMAGE_TAG}${suffix}" \
             "${IMAGE_REPO}:${IMAGE_TAG}${suffix}-arm64" "${IMAGE_REPO}:${IMAGE_TAG}${suffix}-amd64"
+        if [ "$kind" = runtime ]; then
+            docker buildx imagetools create --prefer-index=false -t "${IMAGE_REPO}:latest" "${IMAGE_REPO}:${IMAGE_TAG}"
+        fi
     done
     exit 0
 fi

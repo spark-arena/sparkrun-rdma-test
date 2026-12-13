@@ -43,7 +43,8 @@ same NCCL release.
 The `RDMA Test Image` workflow builds on `ubuntu-24.04-arm` and `ubuntu-24.04`.
 Pull requests build and audit without publishing. Pushes run lightweight tests.
 Publishing requires a manual workflow dispatch with `push=true`; source and
-runtime manifests are tagged only after both architecture audits succeed.
+runtime manifests are tagged only after both architecture audits succeed. The
+versioned runtime and `latest` alias identify the same published image index.
 SBOM and maximum-mode build-provenance attestations are enabled for published
 artifacts. Existing version tags are not silently overwritten by the workflow.
 

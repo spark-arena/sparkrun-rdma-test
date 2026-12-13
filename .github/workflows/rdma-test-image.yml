@@ -202,3 +202,6 @@ jobs:
           platforms = {(row.get("platform", {}).get("os"), row.get("platform", {}).get("architecture")) for row in json.load(sys.stdin)["manifests"]}
           assert {("linux", "arm64"), ("linux", "amd64")} <= platforms, platforms
           '
+            if [ "$kind" = runtime ]; then
+              docker buildx imagetools create --prefer-index=false -t "${IMAGE_REPO}:latest" "$tag"
+            fi

@@ -15,8 +15,9 @@ by NVIDIA, Ubuntu, Open MPI, or any other upstream project is implied.
 NCCL and nccl-tests source is unmodified. Build configuration selects CUDA
 architectures and enables MPI. The build retains upstream license/notice files,
 and exact source archives preserve copyright and license notices in source
-headers. CUDA runtime shared libraries are redistributed with the diagnostic
-application under the CUDA redistribution terms, not relicensed. The proprietary
+headers. CUDA runtime shared libraries and the CUDA runtime statically linked into NCCL
+are redistributed with the diagnostic application under the CUDA redistribution
+terms, not relicensed. The proprietary
 CUDA compiler/toolkit builder image and NVIDIA driver are not redistributed in
 the runtime. A host NVIDIA driver remains a separate prerequisite.
 
